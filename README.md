@@ -22,8 +22,8 @@ Add `datafusion` and `geodatafusion` to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-datafusion = "55.0"
-geodatafusion = "0.6"
+datafusion = "56.0"
+geodatafusion = "0.7"
 ```
 
 Register all spatial functions on a DataFusion `SessionContext` and run spatial SQL queries:
@@ -93,6 +93,7 @@ See [`python/README.md`](python/README.md) for category-specific registration (`
 
 | `geodatafusion` (Rust) | `geodatafusion` (Python) | `datafusion` | `arrow` | `geoarrow` |
 | --- | --- | --- | --- | --- |
+| `0.7.x` | — | `56.x` | `60.x` | `0.10.x` |
 | `0.6.x` | `0.4.x` | `55.x` | `59.x` | `0.9.x` |
 | `0.5.x` | — | `54.x` | `57.x` | `0.8.x` |
 | `0.4.x` | `0.3.x` | `53.x` | `57.x` | `0.8.x` |
