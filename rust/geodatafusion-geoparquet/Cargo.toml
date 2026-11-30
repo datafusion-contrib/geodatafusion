@@ -22,7 +22,7 @@ geoarrow-schema = { workspace = true }
 geoarrow-array = { workspace = true }
 geoparquet = { workspace = true, features = ["async"] }
 object_store = { workspace = true }
-parquet = { version = "59", default-features = false, features = ["arrow", "object_store"] }
+parquet = { version = "60.1", default-features = false, features = ["arrow", "object_store"] }
 serde_json = { workspace = true }
 
 [dev-dependencies]
