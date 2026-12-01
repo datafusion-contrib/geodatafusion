@@ -24,9 +24,9 @@ arrow-array = "59"
 arrow-buffer = "59"
 arrow-schema = "59"
 async-trait = "0.1"
-datafusion = { version = "55", default-features = false }
-datafusion-datasource = { version = "55", default-features = false }
-datafusion-datasource-parquet = "55"
+datafusion = { version = "56", default-features = false }
+datafusion-datasource = { version = "56", default-features = false }
+datafusion-datasource-parquet = "56"
 flatgeobuf = { version = "5.0", default-features = false }
 futures = "0.3"
 geo = "0.33.1"
