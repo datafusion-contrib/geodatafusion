@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.7.0] - 2026-12-20
+
+This release updates to DataFusion 56, Arrow 60, and GeoArrow 0.10.
+
+### What's Changed
+
+- Add constructors, accessors, editors, and bounding-box functions including `ST_MakeEnvelope`, `ST_MakeLine`, `ST_Force2D`, and `ST_Expand` (#130, #135, #142, #143, #151)
+- Add `ST_DWithin`, pure-Rust `ST_LineMerge`, `ST_ConcaveHull`, and `ST_Perimeter` (#115, #116, #118, #149, #152, #157)
+- Preserve geometry null, dimension, and layout semantics across Rust and Python APIs (#164, #166)
+- Fix FlatGeobuf, GeoJSON, GeoParquet, WKT, WKB, and geometry predicate behavior (#111, #114, #121, #127, #129, #165, #167)
+- Expand SQL logic tests and add a typed PostGIS differential oracle (#119, #124, #125, #126)
+- Upgrade the Python binding and registration APIs for DataFusion 56 (#168)
+
+**Full Changelog**: https://github.com/datafusion-contrib/geodatafusion/compare/v0.6.0...v0.7.0
+
 ## [0.6.0] - 2026-10-13
 
 This release updates to DataFusion 55, Arrow 59, and geoarrow 0.9.
