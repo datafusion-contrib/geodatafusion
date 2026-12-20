@@ -1,14 +1,25 @@
 name: PR Conventional Commit Validation
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, edited]
 
 jobs:
   validate-pr-title:
     runs-on: ubuntu-latest
     steps:
-      - name: PR Conventional Commit Validation
-        uses: ytanikin/pr-conventional-commits@1.5.2
-        with:
-          task_types: '["feat","fix","docs","test","ci","refactor","perf","chore","revert"]'
+      - name: Validate PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          node <<'NODE'
+          const title = process.env.PR_TITLE;
+          const taskTypes = '(feat|fix|docs|test|ci|refactor|perf|chore|revert)';
+          const conventionalCommit = new RegExp(`^${taskTypes}(\\([^)]*\\))?!?: .+`);
+
+          if (!conventionalCommit.test(title)) {
+            console.error(`Invalid pull request title: ${title}`);
+            console.error('Expected <type>[optional scope][optional !]: <description>.');
+            process.exit(1);
+          }
+          NODE
