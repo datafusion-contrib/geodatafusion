@@ -18,7 +18,7 @@ rust-version = "1.95"
 categories = ["science::geo"]
 
 [workspace.dependencies]
-approx = "0.5.1"
+approx = "0.7.0"
 arrow-arith = "60.1"
 arrow-array = "60.1"
 arrow-buffer = "60.1"
@@ -48,4 +48,4 @@ tempfile = "3"
 thiserror = "2"
 tokio = { version = "1.9", default-features = false }
 wkb = "0.9"
-wkt = "0.14"
+wkt = "0.15"
