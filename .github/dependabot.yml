@@ -18,18 +18,18 @@ updates:
         patterns:
           - "*"
     # Keep Arrow-family, GeoArrow/GeoParquet, and FlatGeobuf versions compatible
-    # with datafusion 55 (Arrow 59) so workspace traits remain aligned.
+    # with datafusion 56 (Arrow 60) so workspace traits remain aligned.
     ignore:
       - dependency-name: "arrow*"
-        versions: [">= 60.0.0"]
+        versions: [">= 61.0.0"]
       - dependency-name: "parquet*"
-        versions: [">= 60.0.0"]
+        versions: [">= 61.0.0"]
       - dependency-name: "object_store"
-        versions: [">= 0.14.0"]
+        versions: [">= 0.15.0"]
       - dependency-name: "geoarrow*"
-        versions: [">= 0.10.0"]
+        versions: [">= 0.11.0"]
       - dependency-name: "geoparquet"
-        versions: [">= 0.10.0"]
+        versions: [">= 0.11.0"]
       - dependency-name: "flatgeobuf"
         versions: [">= 6.0.0"]
 
@@ -51,18 +51,18 @@ updates:
         patterns:
           - "*"
     # Keep Arrow-family, GeoArrow/GeoParquet, and FlatGeobuf versions compatible
-    # with datafusion 55 (Arrow 59) across the Python binding and path crates.
+    # with datafusion 56 (Arrow 60) across the Python binding and path crates.
     ignore:
       - dependency-name: "arrow*"
-        versions: [">= 60.0.0"]
+        versions: [">= 61.0.0"]
       - dependency-name: "parquet*"
-        versions: [">= 60.0.0"]
+        versions: [">= 61.0.0"]
       - dependency-name: "object_store"
-        versions: [">= 0.14.0"]
+        versions: [">= 0.15.0"]
       - dependency-name: "geoarrow*"
-        versions: [">= 0.10.0"]
+        versions: [">= 0.11.0"]
       - dependency-name: "geoparquet"
-        versions: [">= 0.10.0"]
+        versions: [">= 0.11.0"]
       - dependency-name: "flatgeobuf"
         versions: [">= 6.0.0"]
 
