@@ -382,6 +382,13 @@ impl FileSource for GeoParquetSource {
         self.inner.filter()
     }
 
+    fn exact_filter(&self) -> Option<Arc<dyn PhysicalExpr>> {
+        if self.parse_to_native || self.coord_type != CoordType::Separated {
+            return None;
+        }
+        self.inner.exact_filter()
+    }
+
     fn projection(&self) -> Option<&datafusion::physical_plan::projection::ProjectionExprs> {
         self.inner.projection()
     }
@@ -430,6 +437,24 @@ mod tests {
 
     fn assert_wrapped(source: Arc<dyn FileSource>) {
         assert!(source.downcast_ref::<GeoParquetSource>().is_some());
+    }
+
+    #[test]
+    fn exact_filter_is_reported_only_for_delegated_scans() {
+        let mut delegated = source();
+        delegated.inner = delegated
+            .inner
+            .with_pushdown_filters(true)
+            .with_predicate(lit(true));
+        assert!(delegated.exact_filter().is_some());
+
+        let mut native = delegated.clone();
+        native.parse_to_native = true;
+        assert!(native.exact_filter().is_none());
+
+        let mut interleaved = delegated;
+        interleaved.coord_type = CoordType::Interleaved;
+        assert!(interleaved.exact_filter().is_none());
     }
 
     #[test]
