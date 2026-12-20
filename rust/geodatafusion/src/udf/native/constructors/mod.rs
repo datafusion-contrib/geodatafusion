@@ -1,13 +1,15 @@
-//! Geometry constructor UDFs (`ST_Point*`, `ST_MakePoint*`, `ST_MakeLine`, `ST_LineFromMultiPoint`, `ST_MakeEnvelope`).
+//! Geometry constructor UDFs (`ST_Point*`, `ST_MakePoint*`, `ST_MakeLine`, `ST_MakePolygon`, `ST_Polygon`, `ST_LineFromMultiPoint`, `ST_MakeEnvelope`).
 
 mod envelope;
 mod line_from_multipoint;
 mod make_line;
+mod make_polygon;
 mod point;
 
 pub use envelope::MakeEnvelope;
 pub use line_from_multipoint::LineFromMultiPoint;
 pub use make_line::MakeLine;
+pub use make_polygon::{MakePolygon, Polygon};
 pub use point::{MakePoint, MakePointM, Point, PointM, PointZ, PointZM};
 
 /// Register all native geometry constructor UDFs into the given [`SessionContext`](datafusion::prelude::SessionContext).
@@ -25,6 +27,8 @@ pub fn register_with_coord_type(
     session_context.register_udf(MakeEnvelope::new(coord_type).into());
     session_context.register_udf(LineFromMultiPoint::new(coord_type).into());
     session_context.register_udf(MakeLine::new(coord_type).into());
+    session_context.register_udf(MakePolygon::new(coord_type).into());
+    session_context.register_udf(Polygon::new(coord_type).into());
     session_context.register_udf(MakePoint::new(coord_type).into());
     session_context.register_udf(MakePointM::new(coord_type).into());
     session_context.register_udf(Point::new(coord_type).into());

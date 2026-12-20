@@ -112,6 +112,8 @@ Below are the spatial SQL functions currently registered by `geodatafusion::regi
 | `ST_LineFromMultiPoint` | `native` | Creates a LineString from a MultiPoint geometry. |
 | `ST_MakeEnvelope` | `native` | Creates a rectangular Polygon from minimum and maximum coordinates and optional SRID. |
 | `ST_MakeLine` | `native` | Creates a LineString from two Point/LineString geometries. |
+| `ST_MakePolygon` | `native` | Creates a Polygon from a closed LineString shell. |
+| `ST_Polygon` | `native` | Creates a Polygon from a closed LineString and an SRID. |
 | `ST_MakePoint` | `native` | Creates a 2D XY, 3D XYZ, or 4D XYZM Point geometry. |
 | `ST_MakePointM` | `native` | Creates a Point with X, Y, and M (measure) coordinates. |
 | `ST_Point` | `native` | Creates a 2D Point with X, Y, and optional SRID values. |
