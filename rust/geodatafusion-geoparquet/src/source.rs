@@ -121,7 +121,15 @@ impl FileOpener for GeoParquetOpener {
                 let groups = builder.metadata().row_groups();
                 let mut selection =
                     RowGroupAccessPlanFilter::new(ParquetAccessPlan::new_all(groups.len()));
-                selection.prune_by_range(groups, range);
+                selection.prune_by_range(
+                    groups,
+                    range,
+                    source
+                        .inner
+                        .table_parquet_options()
+                        .global
+                        .row_group_range_assignment,
+                );
                 builder = builder.with_row_groups(selection.row_group_indexes().collect());
             }
             let mut indices = projected_file_indices(builder.schema(), &target_schema);

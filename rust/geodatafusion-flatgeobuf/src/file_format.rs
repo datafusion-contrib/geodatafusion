@@ -305,7 +305,8 @@ impl FileSink for FlatGeobufSink {
         object_store: Arc<dyn ObjectStore>,
     ) -> Result<u64> {
         let mut total_rows: u64 = 0;
-        while let Some((path, mut rb_rx)) = file_stream_rx.recv().await {
+        while let Some((file_metadata, mut rb_rx)) = file_stream_rx.recv().await {
+            let path = file_metadata.path;
             // We create a tempfile on disk because the FlatGeobufWriter is sync only. So we write
             // to a temp file and then upload it to the object store.
             let named_temp_file = NamedTempFile::new()?;

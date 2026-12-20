@@ -249,7 +249,8 @@ impl FileSink for GeoJsonSink {
         object_store: Arc<dyn ObjectStore>,
     ) -> Result<u64> {
         let mut total_rows: u64 = 0;
-        while let Some((path, mut rb_rx)) = file_stream_rx.recv().await {
+        while let Some((file_metadata, mut rb_rx)) = file_stream_rx.recv().await {
+            let path = file_metadata.path;
             // We create a tempfile on disk because the GeoJSON writers are sync only
             let named_temp_file = NamedTempFile::new()?;
             let output_file = BufWriter::new(named_temp_file);
