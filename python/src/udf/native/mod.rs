@@ -53,6 +53,8 @@ pub(crate) fn native(m: &Bound<PyModule>) -> PyResult<()> {
     m.add_class::<constructors::PyLineFromMultiPoint>()?;
     m.add_class::<constructors::PyMakeEnvelope>()?;
     m.add_class::<constructors::PyMakeLine>()?;
+    m.add_class::<constructors::PyMakePolygon>()?;
+    m.add_class::<constructors::PyPolygon>()?;
     m.add_class::<constructors::PyPoint>()?;
     m.add_class::<constructors::PyPointZ>()?;
     m.add_class::<constructors::PyPointM>()?;
