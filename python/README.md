@@ -66,6 +66,7 @@ prints:
 
 | Python Release | DataFusion Version |
 |----------------|-------------------|
+| v0.5.0         | 56.x              |
 | v0.4.0         | 55.x              |
 | v0.3.1         | 53.x              | 
 | v0.3.0         | 53.x               |

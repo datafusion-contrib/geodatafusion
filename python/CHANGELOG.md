@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0] - 2026-12-20
+
+- Upgrade to DataFusion 56, Arrow 60, and GeoArrow 0.10 (#168)
+- Bump the Python package to geodatafusion 0.5.0
+
+**Full Changelog**: https://github.com/datafusion-contrib/geodatafusion/compare/py-v0.4.0...py-v0.5.0
+
 ## [0.4.0] - 2026-10-13
 
 - Upgrade to DataFusion 55, Arrow 59, and geoarrow 0.9 (#105)
